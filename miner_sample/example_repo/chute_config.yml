@@ -1,10 +1,12 @@
-# Vocence chute config (example / mock). Must be in your HF repo as chute_config.yml.
-# Image, NodeSelector, and Chute settings. Adapt to your model's dependencies.
+# Vocence chute config for OmniVoice
+# Must be in your HF repo as chute_config.yml
 
 Image:
   from_base: parachutes/base-python:3.12.9
   run_command:
-    - pip install torch torchaudio transformers accelerate huggingface_hub pyyaml soundfile
+    - pip install torch==2.8.0+cu128 torchaudio==2.8.0+cu128 torchvision==0.23.0+cu128 --index-url https://download.pytorch.org/whl/cu128
+    - pip install 'numpy<2'
+    - pip install omnivoice soundfile pyyaml
   set_workdir: /app
 
 NodeSelector:
@@ -13,8 +15,8 @@ NodeSelector:
   exclude: []
 
 Chute:
-  tagline: vocence prompttts miner (example)
-  readme: vocence chute example
+  tagline: OmniVoice for Vocence
+  readme: High-quality PromptTTS using OmniVoice (600M params, 24kHz native, 600+ languages)
   shutdown_after_seconds: 10000
   concurrency: 1
   max_instances: 1

@@ -1,14 +1,13 @@
-# Optional PromptTTS settings read by your miner.py. Example values.
+# OmniVoice configuration for Vocence
 
 runtime:
-  adapter: "example"
+  adapter: "omnivoice"
   device_preference: "cuda"
-  dtype: "float32"
+  dtype: "float16"
 
 generation:
-  sample_rate: 24000
-  max_seconds: 20
-  guidance_scale: 1.0
+  sample_rate: 24000  # OmniVoice native 24kHz
+  max_seconds: 30
 
 io:
   output_format: "wav"
@@ -16,3 +15,13 @@ io:
 limits:
   max_text_chars: 2000
   max_instruction_chars: 600
+
+model:
+  name: "k2-fsa/OmniVoice"
+  params: "600M"
+  license: "apache-2.0"
+  features:
+    - "600+ languages"
+    - "voice design"
+    - "24kHz native"
+    - "RTF 0.025"
